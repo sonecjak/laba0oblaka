@@ -127,47 +127,11 @@ Dockerfile*
 
 ## 1. Размер
 
-```bash
-docker build --progress=plain -t notes-good .
-docker images notes-good
-```
-
-```
-IMAGE               ID             DISK USAGE   CONTENT SIZE
-notes-good:latest   71b541e421e4   249MB        54MB
-```
-
-Для сравнения, плохой образ:
-
-```
-IMAGE              DISK USAGE   CONTENT SIZE
-notes-bad:latest   1.69GB       438MB
-```
-
 Хороший образ **в 6,8 раза меньше на диске** и почти в 8 раз меньше в сжатом виде.
 <img width="830" height="121" alt="Снимок экрана — 2026-12-02 в 10 58 05" src="https://github.com/user-attachments/assets/9adab56e-3ef5-4960-8a82-d2d51aa1327e" />
 
 
 ## 2. Пользователь
-
-```bash
-docker run --rm --entrypoint whoami notes-good
-```
-
-```
-appuser
-```
-
-```bash
-docker run --rm --entrypoint ls notes-good -la /app/backend
-```
-
-```
-total 12
-drwxr-xr-x 1 root     root     4096 Oct 27 07:47 .
-drwxr-xr-x 1 root     root     4096 Oct 27 07:47 ..
--rw-r--r-- 1 appuser  appgroup 4001 Oct 22 05:40 app.py
-```
 
 Только `app.py` — ни `venv`, ни `.env`, ни самого `Dockerfile`. Папка может принадлежать `root` — важно, что процесс внутри неё запускается от `appuser`.
 
@@ -183,24 +147,10 @@ drwxr-xr-x 1 root     root     4096 Oct 27 07:47 ..
 time docker build --progress=plain -t notes-good .
 ```
 
-```
-#13 [builder 5/5] RUN pip install -r requirements.txt
-#13 CACHED
-docker build --progress=plain -t notes-good .  1,589 total
-```
-
 Добавили в `app.py` одну строку-комментарий `# cache-test` и повторили:
 
 ```bash
 time docker build --progress=plain -t notes-good .
-```
-
-```
-#12 [runtime 4/6] COPY --from=builder /opt/venv /opt/venv
-#12 CACHED
-#13 [runtime 5/6] COPY --chown=appuser:appgroup app.py ./
-#13 DONE 0.0s
-docker build --progress=plain -t notes-good .  2,609 total
 ```
 
 Слой `COPY app.py` выполнился заново, `pip install` остался `CACHED` — пересборка заняла **2,609 секунды**.
@@ -216,13 +166,6 @@ docker build --progress=plain -t notes-good .  2,609 total
 
 ## 4. HEALTHCHECK
 
-```bash
-docker inspect --format '{{.State.Health.Status}}' notes-good
-```
-
-```
-healthy
-```
 <img width="836" height="71" alt="Снимок экрана — 2026-12-02 в 11 03 39" src="https://github.com/user-attachments/assets/8e375e92-3f4e-4fe6-9b90-64247d2fc4af" />
 
 
