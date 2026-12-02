@@ -419,15 +419,7 @@ nginx даже не может узнать, по какому адресу жи
 ## Демонстрация
 
 В одном терминале — цикл, который каждую секунду дёргает `/api/health`:
-
-```bash
-while true; do date +%T; curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8080/api/health; sleep 1; done
-```
-
-```
-00:47:25   200
-00:47:26   200
-```
+<img width="860" height="102" alt="Снимок экрана — 2026-12-02 в 11 16 49" src="https://github.com/user-attachments/assets/13a5ed8c-d537-4343-8f34-cb1692d33cfe" />
 
 В другом терминале роняем базу жёстко:
 
@@ -439,18 +431,9 @@ docker compose exec db sh -c "kill 1"
 
 В цикле проверки видно:
 
-```
-00:47:35   200
-00:47:36   503   ← базы в этот момент нет
-00:47:37   200   ← уже вернулась
-00:47:38   200
-```
+<img width="303" height="224" alt="Снимок экрана — 2026-12-02 в 11 16 53" src="https://github.com/user-attachments/assets/637ead73-9b7a-404d-b90e-a46fee8cea39" />
 
 Один `503` (бэкенд жив, но базы нет, честно отвечает «database unavailable»), а через секунду снова `200`. Руками никто ничего не перезапускал.
-
-<img width="860" height="102" alt="Снимок экрана — 2026-12-02 в 11 16 49" src="https://github.com/user-attachments/assets/13a5ed8c-d537-4343-8f34-cb1692d33cfe" />
-
-<img width="303" height="224" alt="Снимок экрана — 2026-12-02 в 11 16 53" src="https://github.com/user-attachments/assets/637ead73-9b7a-404d-b90e-a46fee8cea39" />
 
 ```bash
 docker compose ps
