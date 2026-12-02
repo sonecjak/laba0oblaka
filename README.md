@@ -312,23 +312,6 @@ server {
 
 # Как запустить
 
-```bash
-cd laba2/compose
-docker compose up -d --build
-```
-
-```
-[+] Building 17.4s (18/18) FINISHED
- ✔ Image nginx:1.27-alpine       Pulled
- ✔ Image notes-good              Built
- ✔ Network laba2_frontnet        Created
- ✔ Network laba2_backnet         Created
- ✔ Volume laba2_notes_db_data    Created
- ✔ Container laba2-db-1          Healthy
- ✔ Container laba2-backend-1     Healthy
- ✔ Container laba2-frontend-1    Started
-```
-
 Порядок старта важен: сначала `db` становится `Healthy`, потом `backend`, и только потом стартует `frontend` — это `depends_on` с условием `service_healthy`.
 <img width="858" height="580" alt="Снимок экрана — 2026-12-02 в 11 08 47" src="https://github.com/user-attachments/assets/593f9a0a-7f48-46e4-adff-d1ec8f15f9ae" />
 
@@ -350,48 +333,23 @@ docker compose up -d --build
 
 Добавляем вторую запись через `curl`:
 
-```bash
-curl -X POST http://localhost:8080/api/notes \
-  -H "Content-Type: application/json" \
-  -d '{"text":"проверка тома"}'
-```
-
-```
-{"status":"ok"}
-```
+<img width="859" height="41" alt="Снимок экрана — 2026-12-02 в 11 11 59" src="https://github.com/user-attachments/assets/4354b11c-2817-4a4a-8659-aa238dbd822b" />
 
 Смотрим, что в базе (кириллица кодируется escape-последовательностями, поэтому через `json.tool`):
 
-```bash
-curl -s http://localhost:8080/api/notes | python3 -m json.tool --no-ensure-ascii
-```
-
-```json
-[
-  { "id": 2, "text": "проверка тома" },
-  { "id": 1, "text": "первая заметка с сайта" }
-]
-```
+<img width="860" height="151" alt="Снимок экрана — 2026-12-02 в 11 12 03" src="https://github.com/user-attachments/assets/2e08664c-f235-47b8-abf3-42c29a306fa4" />
 
 Удаляем контейнер базы:
 
-```bash
-docker compose rm -s -f db
-```
+<img width="855" height="165" alt="Снимок экрана — 2026-12-02 в 11 12 10" src="https://github.com/user-attachments/assets/f4d9b032-446f-4080-a701-897efb222394" />
 
 `-s` сначала останавливает контейнер, `-f` удаляет без вопросов. `laba2-db-1` пропадает из `docker compose ps -a` полностью. Но в `docker volume ls` том `laba2_notes_db_data` остаётся на месте.
 
 Поднимаем заново:
 
-```bash
-docker compose up -d
-```
+<img width="860" height="247" alt="Снимок экрана — 2026-12-02 в 11 12 14" src="https://github.com/user-attachments/assets/cad2bf8b-7138-4f9a-a454-5a2e560dbfcb" />
 
 Compose создаёт новый контейнер `db` с нуля, он становится `Healthy`. Снова смотрим записи — обе на месте. PostgreSQL хранит файлы в подключённом томе, а не внутри контейнера, поэтому новый контейнер подключил тот же том и нашёл там старую базу.
-<img width="859" height="41" alt="Снимок экрана — 2026-12-02 в 11 11 59" src="https://github.com/user-attachments/assets/4354b11c-2817-4a4a-8659-aa238dbd822b" />
-<img width="860" height="151" alt="Снимок экрана — 2026-12-02 в 11 12 03" src="https://github.com/user-attachments/assets/2e08664c-f235-47b8-abf3-42c29a306fa4" />
-<img width="855" height="165" alt="Снимок экрана — 2026-12-02 в 11 12 10" src="https://github.com/user-attachments/assets/f4d9b032-446f-4080-a701-897efb222394" />
-<img width="860" height="247" alt="Снимок экрана — 2026-12-02 в 11 12 14" src="https://github.com/user-attachments/assets/cad2bf8b-7138-4f9a-a454-5a2e560dbfcb" />
 
 ## 2. Фронт не видит базу
 
@@ -472,15 +430,6 @@ for i in {1..8}; do
     done ) &
 done
 wait
-```
-
-```bash
-docker stats laba2-backend-1
-```
-
-```
-CPU %   MEM USAGE / LIMIT   MEM %
-9.63%   33.33MiB / 128MiB   26.04%
 ```
 
 CPU вырос до ~9,6% — почти впритык к лимиту в 10%.
