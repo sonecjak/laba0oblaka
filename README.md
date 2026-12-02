@@ -338,18 +338,6 @@ docker compose up -d --build
 Порядок старта важен: сначала `db` становится `Healthy`, потом `backend`, и только потом стартует `frontend` — это `depends_on` с условием `service_healthy`.
 <img width="858" height="580" alt="Снимок экрана — 2026-12-02 в 11 08 47" src="https://github.com/user-attachments/assets/593f9a0a-7f48-46e4-adff-d1ec8f15f9ae" />
 
-
-```bash
-docker compose ps
-```
-
-```
-NAME                IMAGE        SERVICE    STATUS                   PORTS
-laba2-backend-1     notes-good   backend    Up (healthy)             5000/tcp
-laba2-db-1          postgres:16  db         Up (healthy)             5432/tcp
-laba2-frontend-1    nginx:1.27-alpine  frontend  Up (healthy)       0.0.0.0:8080->80/tcp
-```
-
 Наружу открыт только `8080` у фронта. У `backend` и `db` порты просто существуют внутри, но не проброшены на хост.
 
 <img width="861" height="74" alt="Снимок экрана — 2026-12-02 в 11 10 48" src="https://github.com/user-attachments/assets/9d2c8ff4-538f-4c02-a69d-d89f42164aa9" />
