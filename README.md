@@ -127,17 +127,17 @@ Dockerfile*
 
 ## 1. Размер
 
-Хороший образ **в 6,8 раза меньше на диске** и почти в 8 раз меньше в сжатом виде.
 <img width="830" height="121" alt="Снимок экрана — 2026-12-02 в 10 58 05" src="https://github.com/user-attachments/assets/9adab56e-3ef5-4960-8a82-d2d51aa1327e" />
 
+Хороший образ **в 6,8 раза меньше на диске** и почти в 8 раз меньше в сжатом виде.
 
 ## 2. Пользователь
-
-Только `app.py` — ни `venv`, ни `.env`, ни самого `Dockerfile`. Папка может принадлежать `root` — важно, что процесс внутри неё запускается от `appuser`.
 
 <img width="836" height="79" alt="Снимок экрана — 2026-12-02 в 11 00 27" src="https://github.com/user-attachments/assets/b954d755-e179-488e-be32-e82b011fc18a" />
 
 <img width="830" height="160" alt="Снимок экрана — 2026-12-02 в 11 00 33" src="https://github.com/user-attachments/assets/c421f715-dc19-4a7b-b126-9fdf5f2e8bb6" />
+
+Только `app.py` — ни `venv`, ни `.env`, ни самого `Dockerfile`. Папка может принадлежать `root` — важно, что процесс внутри неё запускается от `appuser`.
 
 ## 3. Кеш и пересборка
 
@@ -312,8 +312,10 @@ server {
 
 # Как запустить
 
-Порядок старта важен: сначала `db` становится `Healthy`, потом `backend`, и только потом стартует `frontend` — это `depends_on` с условием `service_healthy`.
 <img width="858" height="580" alt="Снимок экрана — 2026-12-02 в 11 08 47" src="https://github.com/user-attachments/assets/593f9a0a-7f48-46e4-adff-d1ec8f15f9ae" />
+
+
+Порядок старта важен: сначала `db` становится `Healthy`, потом `backend`, и только потом стартует `frontend` — это `depends_on` с условием `service_healthy`.
 
 Наружу открыт только `8080` у фронта. У `backend` и `db` порты просто существуют внутри, но не проброшены на хост.
 
