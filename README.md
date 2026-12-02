@@ -435,33 +435,13 @@ docker compose exec db sh -c "kill 1"
 
 Один `503` (бэкенд жив, но базы нет, честно отвечает «database unavailable»), а через секунду снова `200`. Руками никто ничего не перезапускал.
 
-```bash
-docker compose ps
-```
-
-```
-NAME           STATUS                PORTS
-laba2-db-1     Up About a minute (healthy)
-```
+<img width="856" height="65" alt="Снимок экрана — 2026-12-02 в 11 17 51" src="https://github.com/user-attachments/assets/7e467187-7e6a-4549-8b41-80499e4f90f4" />
 
 `CREATED` у этого контейнера показывает время создания ещё в самом начале — это тот же контейнер, Docker просто перезапустил его сам.
 
-```bash
-docker compose logs db --tail 30
-```
-
-```
-db-1  | ... received smart shutdown request
-db-1  | ... database system is shut down
-db-1  | ... starting PostgreSQL ...
-db-1  | ... database system is ready to accept connections
-```
+<img width="858" height="317" alt="Снимок экрана — 2026-12-02 в 11 18 01" src="https://github.com/user-attachments/assets/de8d8834-93e1-4d41-b5bc-d49cd05ef4b3" />
 
 От `shutdown request` до `ready to accept connections` прошло меньше 0,2 секунды.
-
-<img width="856" height="65" alt="Снимок экрана — 2026-12-02 в 11 17 51" src="https://github.com/user-attachments/assets/7e467187-7e6a-4549-8b41-80499e4f90f4" />
-
-<img width="858" height="317" alt="Снимок экрана — 2026-12-02 в 11 18 01" src="https://github.com/user-attachments/assets/de8d8834-93e1-4d41-b5bc-d49cd05ef4b3" />
 
 ---
 
