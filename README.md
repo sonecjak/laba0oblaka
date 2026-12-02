@@ -143,24 +143,18 @@ Dockerfile*
 
 Собрали образ без изменений:
 
-```bash
-time docker build --progress=plain -t notes-good .
-```
+<img width="785" height="53" alt="Снимок экрана — 2026-12-02 в 11 01 46" src="https://github.com/user-attachments/assets/35be43ae-c417-4565-9f87-7d82183f47fd" />
 
 Добавили в `app.py` одну строку-комментарий `# cache-test` и повторили:
 
-```bash
-time docker build --progress=plain -t notes-good .
-```
+
+<img width="794" height="68" alt="Снимок экрана — 2026-12-02 в 11 01 40" src="https://github.com/user-attachments/assets/6b329ac8-33da-4157-8e31-bed0786a07e3" />
 
 Слой `COPY app.py` выполнился заново, `pip install` остался `CACHED` — пересборка заняла **2,609 секунды**.
 
 Такая же правка в плохом Dockerfile (где `COPY . .` стоит перед `pip install`) пересобирает всё с нуля, включая установку библиотек, и заняла **11,9 секунды**.
 
 > Компьютеры разные, поэтому дело не в самих секундах — а в том, что `pip install` в хорошем образе не запускается повторно.
-<img width="785" height="53" alt="Снимок экрана — 2026-12-02 в 11 01 46" src="https://github.com/user-attachments/assets/35be43ae-c417-4565-9f87-7d82183f47fd" />
-
-<img width="794" height="68" alt="Снимок экрана — 2026-12-02 в 11 01 40" src="https://github.com/user-attachments/assets/6b329ac8-33da-4157-8e31-bed0786a07e3" />
 
 После эксперимента тестовый комментарий убрали.
 
