@@ -401,29 +401,14 @@ Compose создаёт новый контейнер `db` с нуля, он ст
 
 ## 2. Фронт не видит базу
 
-```bash
-docker compose exec frontend nc -zv -w 3 db 5432
-```
 
-```
-nc: bad address 'db'
-```
+<img width="856" height="101" alt="Снимок экрана — 2026-12-02 в 11 15 56" src="https://github.com/user-attachments/assets/1f1fcc06-df5e-4636-b712-c5cc554e049c" />
 
 nginx даже не может узнать, по какому адресу живёт `db` — у них нет ни одной общей сети. Для контраста:
 
-```bash
-docker compose exec backend python -c "import socket; socket.create_connection(('db', 5432), 3); print('db доступна из backend')"
-# db доступна из backend
-
-docker compose exec frontend wget -qO- http://backend:5000/api/health
-# {"backend":"backend","status":"ok"}
-```
-
-Фронт видит бэкенд, бэкенд видит базу, а напрямую фронт до базы не достаёт — ровно как требовалось.
-
-<img width="856" height="101" alt="Снимок экрана — 2026-12-02 в 11 15 56" src="https://github.com/user-attachments/assets/1f1fcc06-df5e-4636-b712-c5cc554e049c" />
 <img width="856" height="78" alt="Снимок экрана — 2026-12-02 в 11 16 00" src="https://github.com/user-attachments/assets/3b5fdb41-d4df-495a-8309-623bb0fb1bdd" />
 
+Фронт видит бэкенд, бэкенд видит базу, а напрямую фронт до базы не достаёт — ровно как требовалось.
 
 ---
 
