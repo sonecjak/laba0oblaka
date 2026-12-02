@@ -535,34 +535,12 @@ CPU вырос до ~9,6% — почти впритык к лимиту в 10%.
 
 ### Поймали троттлинг
 
-```bash
-docker exec laba2-backend-1 cat /sys/fs/cgroup/cpu.stat
-```
-
-```
-nr_periods 2738
-nr_throttled 2529
-throttled_usec 566967412
-```
-
 `nr_throttled 2529` из `nr_periods 2738` — около 92% периодов, в которых бэкенд исчерпал квоту CPU. Лимит в 0.10 ядра слишком тесный.
 
 <img width="742" height="174" alt="Снимок экрана — 2026-12-02 в 11 20 01" src="https://github.com/user-attachments/assets/a512cfcb-9ca7-418b-b181-87b3d86ee571" />
 
 
 ### Поймали OOM
-
-```yaml
-backend:
-  mem_limit: 36m
-  memswap_limit: 36m
-```
-
-```bash
-docker events --filter event=oom \
-  --filter label=com.docker.compose.project=laba2 \
-  --filter label=com.docker.compose.service=backend
-```
 
 При лимите 36 МиБ Docker несколько раз зарегистрировал `oom` ещё до ручной нагрузки — памяти не хватало даже в простое. Вернули лимит на 128 МиБ — новых OOM не было.
 
@@ -572,37 +550,7 @@ docker events --filter event=oom \
 
 ## Итоговые лимиты
 
-```yaml
-backend:
-  cpus: "0.50"
-  mem_limit: 128m
-  memswap_limit: 128m
-
-db:
-  cpus: "1.00"
-  mem_limit: 256m
-  memswap_limit: 256m
-
-frontend:
-  cpus: "0.25"
-  mem_limit: 64m
-  memswap_limit: 64m
-```
-
-Повторили нагрузку и сверили коды ответов:
-
-```bash
-( for i in {1..8}; do
-    ( for j in {1..100}; do
-        curl -s --max-time 10 -o /dev/null -w "%{http_code}\n" http://localhost:8080/api/health
-      done ) &
-  done
-  wait ) | sort | uniq -c
-```
-
-```
-    800 200
-```
+Повторили нагрузку и сверили коды ответов.
 
 Все 800 запросов получили `200`. Бэкенд использовал 49,64% CPU (из лимита 50%) и 30,62 МиБ памяти (из лимита 128 МиБ) — близко к потолку по CPU, но с запасом по памяти.
 
