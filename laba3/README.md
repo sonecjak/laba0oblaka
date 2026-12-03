@@ -681,13 +681,13 @@ if sys.argv[1:] == ["rollback"]:
 
 Образ собрался, прошёл проверку Trivy и скачался — но приложение внутри контейнера не стартовало.
 
-В логах контейнера — причина:
+<img width="900" height="107" alt="Снимок экрана — 2026-12-03 в 15 32 19" src="https://github.com/user-attachments/assets/a15ee026-2d98-48f9-824c-67c2fae6eaf1" />
 
-<img width="638" height="154" alt="Снимок экрана — 2026-12-03 в 15 19 50" src="https://github.com/user-attachments/assets/9c22e990-8164-480f-889a-5b356d7346e5" />
 
-И `curl` честно не смог подключиться:
+В логах контейнера — причина. И `curl` честно не смог подключиться:
 
-<img width="643" height="72" alt="Снимок экрана — 2026-12-03 в 15 19 46" src="https://github.com/user-attachments/assets/783a90e4-b0d6-4c14-912c-b85e410de518" />
+
+<img width="902" height="216" alt="Снимок экрана — 2026-12-03 в 15 32 37" src="https://github.com/user-attachments/assets/95a0cc76-a918-4825-b585-d94117f8467c" />
 
 
 
