@@ -693,29 +693,10 @@ if sys.argv[1:] == ["rollback"]:
 
 **3. Откат.**
 
-```bash
-python laba3/part2-deploy/deploy_local.py rollback
-```
+<img width="907" height="275" alt="Снимок экрана — 2026-12-03 в 15 31 00" src="https://github.com/user-attachments/assets/1c445542-db84-484d-99e7-385f753b6f0c" />
 
-```
-GitHub login: sonecjak
-GitHub token (input hidden):
-Password of the local PostgreSQL volume (input hidden):
-Возвращаю ghcr.io/sonecjak/laba0oblaka:b34e0c65e7f9e63190f27eac691126fc2160fed4 (sha256:cad568b9265b8ac...)
-[+] pull 1/1
- ✔ Image ... Pulled
-[+] up 2/2
- ✔ Container notes-lab3-local-db-1       Healthy
- ✔ Container notes-lab3-local-backend-1  Healthy
-HTTP/1.1 200 OK
-X-Backend-Id: lab3
-{"backend":"lab3","status":"ok"}
-Откат занял 9.14 с
-```
 
 Digest бэкенда после отката совпал с исходным рабочим релизом, `/api/health` снова ответил `200 OK`. **Откат занял 9,14 секунды** — это и есть та самая метрика, ради которой всё делается.
-<img width="636" height="190" alt="Снимок экрана — 2026-12-03 в 15 20 30" src="https://github.com/user-attachments/assets/12a0219f-bdce-43e5-b810-bb1cfeb0253a" />
-
 
 После демонстрации битый коммит отменили через `git revert`, исправление запушили в `main` — повторный деплой прошёл успешно.
 
