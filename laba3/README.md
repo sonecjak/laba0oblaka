@@ -512,25 +512,6 @@ Error: Process completed with exit code 1.
 
 ## До: `python:3.13.18-slim-bookworm`
 
-```bash
-docker run --rm -v "$RUNNER_TEMP/notes-scan:/scan" "$TRIVY_IMAGE" \
-  image --input /scan/image.tar --severity CRITICAL --exit-code 1
-```
-
-```
-Report Summary
-Target                       Type      Vulnerabilities
-/scan/image.tar (debian 12.15)  debian    2
-...
-Total: 2 (CRITICAL: 2)
-
-Library       Vulnerability   Severity  Status    Title
-libsqlite3-0  CVE-2025-7458   CRITICAL  affected  sqlite: SQLite integer overflow
-zlib1g        CVE-2023-45853  CRITICAL  will_not_fix  zlib: integer overflow and resultant heap-based buffer overflow
-
-Error: Process completed with exit code 1.
-```
-
 Шаг вернул код `1`, публикация и деплой были пропущены.
 
 <img width="773" height="523" alt="Снимок экрана — 2026-12-03 в 15 11 32" src="https://github.com/user-attachments/assets/52d625bc-554a-48ad-9cf9-352bc7d6f53d" />
