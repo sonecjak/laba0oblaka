@@ -559,28 +559,10 @@ Error: Process completed with exit code 1.
 
 Локально проверили, что бэкенд вообще поднимается и достаёт до базы, прежде чем добавлять стадии `image`/`deploy` в пайплайн:
 
-```bash
-curl -fsS -i http://127.0.0.1:18080/api/health
-```
-
-```
-HTTP/1.1 200 OK
-Server: werkzeug/3.1.9 Python/3.13.18
-Content-Type: application/json
-X-Backend-Id: lab3
-Connection: close
-
-{"backend":"lab3","status":"ok"}
-```
 <img width="829" height="183" alt="Снимок экрана — 2026-12-03 в 15 12 56" src="https://github.com/user-attachments/assets/476a9469-a8fe-4c55-8695-43b474e207e2" />
 
 
-На базе `trixie` вся цепочка `lint → test → image → deploy` прошла целиком и зелёным:
-
-```
-DEPLOYED_TAG=ghcr.io/sonecjak/laba0oblaka:dcab7285a235927a25e53165b4cc613e43534b38
-HTTP 200 /api/health {"backend":"lab3","status":"ok"}
-```
+На базе `trixie` вся цепочка `lint → test → image → deploy` прошла целиком и зелёным.
 
 На маке в это же время: образ скачался по digest, оба контейнера (`backend`, `db`) здоровы, `curl` подтверждает, что ответил именно бэкенд `lab3`.
 
