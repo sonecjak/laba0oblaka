@@ -672,51 +672,25 @@ if sys.argv[1:] == ["rollback"]:
 
 **1. Рабочий релиз `b34e0c6`.** Бэкенд и PostgreSQL перешли в `Healthy`, `/api/health` вернул `200 OK`.
 
-```
-HTTP/1.1 200 OK
-X-Backend-Id: lab3
-{"backend":"lab3","status":"ok"}
-DEPLOYED_TAG=ghcr.io/sonecjak/laba0oblaka@sha256:cad568b9265b8ac1678691fdfaea8e480ce304078a806b95d7b843e380f32c71
-Result sent to GitHub.
-```
 <img width="640" height="142" alt="Снимок экрана — 2026-12-03 в 15 19 06" src="https://github.com/user-attachments/assets/3b571599-8c90-4530-b6d3-922bbcbe0567" />
-
 
 
 **2. Битый релиз `e668ef2`.** В `Dockerfile` намеренно поменяли команду запуска:
 
-```dockerfile
-CMD ["python", "missing-app.py"]
-```
+<img width="428" height="51" alt="Снимок экрана — 2026-12-03 в 15 19 43" src="https://github.com/user-attachments/assets/fab3f95a-a89b-473b-80d7-6bf4ef99123e" />
 
-Образ собрался, прошёл проверку Trivy и скачался — но приложение внутри контейнера не стартовало:
-
-```
-[+] pull 1/1
- ✔ Image ghcr.io/sonecjak/laba0oblaka@sha256:b7f52119... Pulled
-[+] up 1/2
- ✔ Container notes-lab3-local-db-1       Healthy
- - Container notes-lab3-local-backend-1  Waiting
-container notes-lab3-local-backend-1 is unhealthy
-Deploy or curl failed on the Mac: CalledProcessError
-```
+Образ собрался, прошёл проверку Trivy и скачался — но приложение внутри контейнера не стартовало.
 
 В логах контейнера — причина:
-
-```
-python: can't open file '/app/backend/missing-app.py': [Errno 2] No such file or directory
-```
+<img width="428" height="51" alt="Снимок экрана — 2026-12-03 в 15 19 43" src="https://github.com/user-attachments/assets/fab3f95a-a89b-473b-80d7-6bf4ef99123e" />
 
 И `curl` честно не смог подключиться:
 
-```
-curl: (7) Failed to connect to 127.0.0.1:18080 after 2048 ms: Could not connect to server
-```
-<img width="428" height="51" alt="Снимок экрана — 2026-12-03 в 15 19 43" src="https://github.com/user-attachments/assets/fab3f95a-a89b-473b-80d7-6bf4ef99123e" />
+<img width="638" height="154" alt="Снимок экрана — 2026-12-03 в 15 19 50" src="https://github.com/user-attachments/assets/9c22e990-8164-480f-889a-5b356d7346e5" />
 
 <img width="643" height="72" alt="Снимок экрана — 2026-12-03 в 15 19 46" src="https://github.com/user-attachments/assets/783a90e4-b0d6-4c14-912c-b85e410de518" />
 
-<img width="638" height="154" alt="Снимок экрана — 2026-12-03 в 15 19 50" src="https://github.com/user-attachments/assets/9c22e990-8164-480f-889a-5b356d7346e5" />
+
 
 **3. Откат.**
 
